@@ -833,7 +833,7 @@ function calculate(){
     const varCost = totalReservations * cleanFee * taxCleanRate; // 全部屋清掃費
     const mgmt=netRev*mgmtRate*taxMgmtRate;
     const fixed=fixedCost+supplyCost+utilityCost+insurance+mgmt;
-    const profit=netRev-varCost-fixed;
+    const profit=netRev-varCost-fixed-(netRev*otaFee);
     totalRev+=netRev; totalVar+=varCost; totalMgmt+=mgmt;
     monthly.push({month:MONTHS[m],netRev,varCost,fixed,profit,occ:occs[s],season:s});
   }
