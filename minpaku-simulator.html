@@ -870,7 +870,7 @@ function calculate(){
   const otaAmount   = grossRev * otaFee;       // OTA手数料
   const annualProfit= totalRev - otaAmount - totalVar - totalFixed;
   const taxAmt=0; // 消費税はコスト側で計上
-  const annualOcc=monthly.reduce((s,d,i)=>s+d.occ*DAYS[i],0)/365;
+ const annualOcc=sNights.reduce((a,b)=>a+b,0)/365;
   const roi=propCost>0?(annualProfit/propCost*100):0;
   const payback=annualProfit>0?(propCost/annualProfit):Infinity;
   const margin=grossRev>0?(annualProfit/grossRev*100):0;
