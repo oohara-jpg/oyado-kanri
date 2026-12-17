@@ -1013,7 +1013,7 @@ function calculate(){
     for(let s=0;s<3;s++){
       const nights=sNights[s]*roomCount;
       const cleans=sCleans[s]*roomCount;
-      const seasonRev=nights*sRates[s];
+     const seasonRev=nights*(sRates[s]+extraPerNight)+cleans*sGClean[s];
       totalSeasonRev+=seasonRev;
       const guestTotal=(sRates[s]+extraPerNight)*avgStay+sGClean[s];
       rows+=`<tr>
